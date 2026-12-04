@@ -259,7 +259,7 @@
         v.rede = [wifi.length ? 'Wi-Fi: ' + wifi.join(' + ') : 'Wi-Fi: não detectado', eth.length ? 'Ethernet: ' + eth.join(' + ') : ''].filter(Boolean).join(' · ');
         const aud = arr(d.audio);
         const main = aud.find((n) => /realtek|conexant|idt|cirrus|sound ?blaster|apple|speaker|alto-falante/i.test(n)) || aud[0] || '';
-        v.audio = [main, 'Mic: ' + (arr(d.mic).length ? 'Sim' : 'não detectado')].filter(Boolean).join(' · ');
+        v.audio = [main, 'Mic: ' + (arr(d.mic).length ? 'OK' : 'não detectado')].filter(Boolean).join(' · ');
         if (!bat.present) v.bateria = 'Não detectada';
         else if (d.platform === 'mac') {
             // Apple: condição informada pelo macOS + ciclos (% só quando o próprio macOS mostra)
@@ -268,7 +268,7 @@
             // Windows / Linux: estado no estilo Dell (Excellent / Good / Fair / Poor) pela % de saúde
             v.bateria = [bat.health != null ? `${batState(bat.health)} (${bat.health}%)` : 'Presente', bat.cycles ? `${bat.cycles} ciclos` : ''].filter(Boolean).join(' · ');
         }
-        v.touchpad = arr(d.touchpad).length ? 'Sim' : '';
+        v.touchpad = arr(d.touchpad).length ? 'OK' : '';
         c.trackpoint = !!d.trackpoint;
         c.bluetooth = !!d.bt;
         c.nfc = !!d.nfc;
