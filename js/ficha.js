@@ -150,12 +150,27 @@
     // pol null = vendido em dois tamanhos (vale a medida do script); 0 = sem tela embutida.
     // Se não carregar (sem internet, arquivo aberto direto do disco), a ficha usa o que o script mediu.
     let MACS = {};
+    // Instante real, tirado do cabeçalho HTTP "Date" da resposta do servidor (mesmo site, então o
+    // cabeçalho é legível): não depende do relógio da máquina, que pode estar errado. Fica em ms (UTC).
+    // O fuso usado para exibir é o do próprio navegador de quem abre (não um país fixo), que costuma
+    // estar certo mesmo quando a hora do relógio está errada — assim serve para qualquer lugar.
+    // Sem rede (arquivo aberto direto do disco) continua null e a ficha usa o relógio local.
+    let SERVER_NOW = null;
     const macsReady = Promise.race([
-        fetch('macs.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {}))
+        fetch('macs.json', { cache: 'no-cache' }).then((r) => {
+            const h = r.headers.get('date'); const t = h ? Date.parse(h) : NaN;
+            if (!isNaN(t)) SERVER_NOW = t;
+            return r.ok ? r.json() : {};
+        })
             .then((db) => { for (const k in db) if (k[0] !== '_') MACS[k] = [db[k].pol, db[k].nome]; })
             .catch(() => {}),
         new Promise((r) => setTimeout(r, 2500))
     ]);
+    // "agora" em ms: a hora do servidor quando houver, senão o relógio da máquina
+    const nowMs = () => (SERVER_NOW != null ? SERVER_NOW : Date.now());
+    // data de hoje no formato ISO AAAA-MM-DD do campo Data, no fuso de quem abre o site (sem país fixo)
+    const dateISO = (ms) => new Intl.DateTimeFormat('en-CA',
+        { year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms == null ? nowMs() : ms);
     // Estado da bateria no estilo Dell, pela % da capacidade original que ainda resta.
     // Ajuste os limites aqui se quiser: [% mínima, nome]
     const BATT_STATES = [[80, 'Excellent'], [60, 'Good'], [40, 'Fair'], [0, 'Poor']];
@@ -185,7 +200,8 @@
         const v = {}, c = {};
         const cpu = d.cpu || {}, ram = d.ram || {}, mods = arr(ram.modules), disks = arr(d.disks), gpus = arr(d.gpus);
         const scr = d.screen || {}, bat = d.battery || {};
-        v.data = (d.ts || '').slice(0, 10);
+        // data real (hora do servidor, fuso do navegador de quem abre), não a data do relógio da máquina
+        v.data = dateISO();
         v.marca = brandName(d.brand);
         let fam = real(d.family);
         const mod = real(d.model);
@@ -276,8 +292,12 @@
         try { byId('tecnico').value = localStorage.getItem(STORE_TEC) || ''; } catch (e) {}
         const st = document.getElementById('fx-status');
         if (state.ts) {
-            const dt = new Date(state.ts);
-            const when = isNaN(dt) ? state.ts : dt.toLocaleDateString('pt-BR') + ' às ' + dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            // data/hora da coleta: hora do servidor (independe do relógio da máquina), no fuso do
+            // navegador de quem abre; sem rede, cai no horário que o script gravou
+            const base = SERVER_NOW != null ? SERVER_NOW : Date.parse(state.ts);
+            const when = isNaN(base) ? state.ts : new Intl.DateTimeFormat('pt-BR',
+                { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                .format(base).replace(', ', ' às ');
             st.innerHTML = `<span class="fx-dot"></span>Dados coletados em ${esc(when)}${state.label ? ' — ' + esc(state.label) : ''}`;
             st.classList.add('ok');
         } else {
