@@ -113,6 +113,41 @@
         }
     });
 
+    // Layout FÍSICO do teclado pela POSIÇÃO das teclas (e.code), que independe do idioma do SO
+    // (corrige o caso de teclado US físico com o sistema configurado em português):
+    //   IntlRo (a "/?" extra perto do Shift direito) / NumpadComma (vírgula no numpad) -> ABNT2
+    //   IntlYen -> JIS (japonês)
+    //   IntlBackslash sem IntlRo -> ISO europeu: a forma não diz o país, então mantém o do SO
+    //   nenhuma dessas, com o teste de teclado concluído -> ANSI = US
+    // As teclas distintivas só existem no hardware, então vê-las é prova; a ausência só vale depois
+    // do teste concluído (marcar "Teclado e mouse testados"), quando todas as teclas já passaram.
+    window._kbPhys = window._kbPhys || {};
+    window.syncKbdLayoutFicha = function () {
+        var f = document.getElementById('fx-teclado');
+        if (!f) return;
+        var s = window._kbPhys, layout = null;
+        if (s.IntlRo || s.NumpadComma) layout = 'ABNT2 (PT-BR)';
+        else if (s.IntlYen) layout = 'JIS (Japonês)';
+        else if (s.IntlBackslash) layout = null;        // ISO: mantém o layout informado pelo SO
+        else if (window._kbTestDone) layout = 'US';
+        if (!layout) return;
+        var hadNum = /Numérico/i.test(f.value || '');
+        f.value = layout + (hadNum ? ' + Numérico' : '');
+        f.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    window.addEventListener('keydown', function (e) {
+        if (e.target.closest && e.target.closest('.dock, input, textarea, select, [contenteditable]')) return;
+        var c = e.code;
+        if ((c === 'IntlRo' || c === 'IntlBackslash' || c === 'IntlYen' || c === 'NumpadComma') && !window._kbPhys[c]) {
+            window._kbPhys[c] = true;
+            setTimeout(window.syncKbdLayoutFicha, 200);
+        }
+    });
+    var okKbd = document.getElementById('ok-keyboard');
+    if (okKbd) okKbd.addEventListener('change', function () {
+        if (okKbd.checked) { window._kbTestDone = true; setTimeout(window.syncKbdLayoutFicha, 50); }
+    });
+
     // escuta mudanças nos checkboxes e nos resultados de áudio/touchpad
     document.addEventListener('change', function () { setTimeout(wizCheckAll, 50); });
 
