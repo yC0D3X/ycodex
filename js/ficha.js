@@ -663,7 +663,15 @@ setO(saved === 'landscape' ? 'landscape' : 'portrait');
                 urlEl.value = url;
                 urlEl.type = 'text';
                 urlEl.dispatchEvent(new Event('input', { bubbles: true }));
-                sendMsg('✓ Chave preenchida!', 'ok');
+                // chave lida pelo QR: envia direto, sem esperar o clique em Enviar.
+                // O botão Enviar continua ali para tentar de novo se der erro.
+                const travada = document.getElementById('fx-send-toggle').classList.contains('locked');
+                if (travada) {
+                    sendMsg('✓ Chave preenchida! Conclua os testes e o técnico para a ficha ser enviada.', 'ok');
+                } else if (!goBtn.disabled) {
+                    sendMsg('✓ Chave preenchida! Enviando…', 'ok');
+                    window.fxSend(); // versão com a trava do gate.js
+                }
             } else {
                 sendMsg('Passkey encontrada, mas sem URL salva (foi criada numa versão antiga). Apague essa passkey do yCODEX no celular e salve de novo pelo botão de chave.', 'err');
             }
