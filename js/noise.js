@@ -2,6 +2,7 @@
 (function () {
     var container = document.getElementById('ascii-bg');
     if (!container || typeof THREE === 'undefined') return;
+    if (document.documentElement.classList.contains('mk')) return; // modo celular: sem partículas
 
     var btn = document.getElementById('bg-toggle');
     var bgOff = false;
