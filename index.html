@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- tema: escuro é o padrão; o claro só entra se a pessoa escolheu (aplicado antes de desenhar, sem piscar) -->
     <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}</script>
+    <!-- celular/tablet (toque como entrada principal): só a tela de salvar a chave, sem o resto do site -->
+    <script>try { if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.documentElement.classList.add('mk'); } catch (e) {}</script>
     <!-- bloqueia zoom do navegador para manter sempre 100% -->
     <script>
     document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
@@ -18,9 +20,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261104d">
+    <link rel="stylesheet" href="css/style.css?v=20261215a">
 </head>
 <body class="pl-loading">
+    <main id="mk" class="mk-screen">
+        <div class="mk-card">
+            <div class="mk-logo">ycodex</div>
+            <p class="mk-text">Cole a chave do webhook para salvá-la neste aparelho. Depois, no computador, é só ler o QR.</p>
+            <div class="mk-row">
+                <input type="password" id="mk-url" class="mk-input" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="https://seu-sistema.com.br/webhook?chave=..." aria-label="Endereço do webhook">
+                <button type="button" class="mk-eye" id="mk-eye" onclick="mkToggle()" aria-label="Mostrar ou ocultar">👁</button>
+            </div>
+            <button type="button" class="mk-save" id="mk-save" onclick="mkSave()">🔑 Salvar chave</button>
+            <div class="mk-msg" id="mk-msg" role="status"></div>
+        </div>
+    </main>
     <div id="preloader" aria-hidden="true">
         <div class="pl-wrap">
 <pre class="pl-bunny">                                              ################
@@ -788,9 +802,9 @@ Access-Control-Allow-Headers: Content-Type</pre>
     <script src="js/touchpad.js?v=20261031j"></script>
 
     <script src="js/main.js?v=20261031j"></script>
-    <script src="js/noise.js?v=20261031j"></script>
+    <script src="js/noise.js?v=20261215a"></script>
 
-    <script src="js/ficha.js?v=20261204a"></script>
+    <script src="js/ficha.js?v=20261215a"></script>
 
     <script src="js/wizard.js?v=20261204a"></script>
 
