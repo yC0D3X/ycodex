@@ -563,7 +563,22 @@ setO(saved === 'landscape' ? 'landscape' : 'portrait');
     const urlEl = document.getElementById('fx-send-url');
     const msgEl = document.getElementById('fx-send-msg');
     const goBtn = document.getElementById('fx-send-go');
-    const sendMsg = (t, kind) => { msgEl.textContent = t; msgEl.className = 'fx-send-msg' + (kind ? ' ' + kind : ''); };
+    const mkMsg = document.getElementById('mk-msg');
+    const sendMsg = (t, kind) => {
+        msgEl.textContent = t; msgEl.className = 'fx-send-msg' + (kind ? ' ' + kind : '');
+        if (mkMsg) { mkMsg.textContent = t; mkMsg.className = 'mk-msg' + (kind ? ' ' + kind : ''); }
+    };
+    // tela do celular: copia o campo simples para o campo da ficha e usa o mesmo fluxo de salvar
+    window.mkToggle = function () {
+        const el = document.getElementById('mk-url');
+        el.type = el.type === 'password' ? 'text' : 'password';
+    };
+    window.mkSave = async function () {
+        const btn = document.getElementById('mk-save');
+        urlEl.value = document.getElementById('mk-url').value;
+        btn.disabled = true;
+        try { await window.fxSaveKey(); } finally { btn.disabled = false; }
+    };
 
     // --- toggle mostrar/ocultar chave ---
     window.fxToggleKey = function () {
@@ -641,13 +656,14 @@ setO(saved === 'landscape' ? 'landscape' : 'portrait');
                 }
             });
             sendMsg('✓ Passkey salva com a URL completa!', 'ok');
+            showSuccess('Chave salva', 'Agora é só ler o QR no computador');
         } catch (e) {
             sendMsg(e.name === 'NotAllowedError' ? 'Cancelado.' : 'Erro: ' + e.message, e.name === 'NotAllowedError' ? '' : 'err');
         }
     };
     let viaKey = false;
     // tela escurecida e desfocada com o selo animado (BadgeCheck do lucide) + "Enviado com sucesso"
-    function showSuccess() {
+    function showSuccess(titulo, sub) {
         const old = document.getElementById('fx-ok-overlay');
         if (old) old.remove();
         const ov = document.createElement('div');
@@ -660,8 +676,8 @@ setO(saved === 'landscape' ? 'landscape' : 'portrait');
             '<svg class="fx-ok-icon" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
             '<path class="fx-ok-badge" pathLength="1" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>' +
             '<path class="fx-ok-tick" pathLength="1" d="m9 12 2 2 4-4"/></svg>' +
-            '<div class="fx-ok-title">Enviado com sucesso</div>' +
-            '<div class="fx-ok-sub">Toque em qualquer lugar para fechar</div></div>';
+            '<div class="fx-ok-title">' + (titulo || 'Enviado com sucesso') + '</div>' +
+            '<div class="fx-ok-sub">' + (sub || 'Toque em qualquer lugar para fechar') + '</div></div>';
         const close = () => { document.removeEventListener('keydown', onKey); ov.classList.add('out'); setTimeout(() => ov.remove(), 250); clearTimeout(t); };
         const onKey = () => close();
         const t = setTimeout(close, 4000);
