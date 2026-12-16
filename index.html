@@ -20,18 +20,69 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261215a">
+    <link rel="stylesheet" href="css/style.css?v=20261215b">
 </head>
 <body class="pl-loading">
     <main id="mk" class="mk-screen">
         <div class="mk-card">
-            <div class="mk-logo">ycodex</div>
+<pre class="mk-bunny" aria-hidden="true">                                              ################
+                    ################      ######################
+              ####################      ########<span id="mk-eye-top">      </span>##############
+            ##############            ##########<span id="mk-eye-bot">      </span>##############
+          ########                  ##################################
+          ##            ##############################################
+                ######################################################
+            ##########################################################
+          ##########################################################
+        ##########################  ################################
+        ########################    ##############################
+        ####################        ##############################
+        ##################        ##############################
+          ############            ############################
+                                ############################
+                              ############################
+                            ##############################
+                          ##################################
+                        ####################################
+                    ########################################
+                  ############################################
+                ##############################################
+              ################################################
+              ################################################
+            ####################################################
+            ####################################################
+          ######################################################
+          ######################################################
+            ######################################################
+                ##################################################
+    ########      ################################################
+  ##############    ##############################################
+################    ##################################    ########
+################    ##################################    ######
+################    ##################################    ####
+################    ################################
+  ############    ##################################
+    ########      ################################
+                ################################
+                ################################
+                  ########################################
+                    ########################################
+                          ##############################</pre>
+            <div class="brand-logo mk-logo"><span class="brand-logo-btn"><span class="brand-logo-text" data-text="ycodex">ycodex</span></span></div>
             <p class="mk-text">Cole a chave do webhook para salvá-la neste aparelho. Depois, no computador, é só ler o QR.</p>
             <div class="mk-row">
                 <input type="password" id="mk-url" class="mk-input" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="https://seu-sistema.com.br/webhook?chave=..." aria-label="Endereço do webhook">
-                <button type="button" class="mk-eye" id="mk-eye" onclick="mkToggle()" aria-label="Mostrar ou ocultar">👁</button>
+                <button type="button" class="mk-eye" id="mk-eye" onclick="mkToggle()" aria-label="Mostrar ou ocultar a chave">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <g class="ic-view"><path pathLength="1" d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"/><path pathLength="1" d="M15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12Z"/></g>
+                        <g class="ic-off"><path pathLength="1" d="M21.544 11.045C21.848 11.4713 22 11.6845 22 12C22 12.3155 21.848 12.5287 21.544 12.955C20.1779 14.8706 16.6892 19 12 19C7.31078 19 3.8221 14.8706 2.45604 12.955C2.15201 12.5287 2 12.3155 2 12C2 11.6845 2.15201 11.4713 2.45604 11.045C3.8221 9.12944 7.31078 5 12 5C16.6892 5 20.1779 9.12944 21.544 11.045Z"/><path pathLength="1" d="M2 2L22 22"/></g>
+                    </svg>
+                </button>
             </div>
-            <button type="button" class="mk-save" id="mk-save" onclick="mkSave()">🔑 Salvar chave</button>
+            <button type="button" class="mk-save" id="mk-save" onclick="mkSave()">
+                <svg class="mk-key" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M15.5 14.5C18.8137 14.5 21.5 11.8137 21.5 8.5C21.5 5.18629 18.8137 2.5 15.5 2.5C12.1863 2.5 9.5 5.18629 9.5 8.5C9.5 9.38041 9.68962 10.2165 10.0303 10.9697L2.5 18.5V21.5H5.5V19.5H7.5V17.5H9.5L13.0303 13.9697C13.7835 14.3104 14.6196 14.5 15.5 14.5Z"/><path pathLength="1" d="M17.5 6.5L16.5 7.5"/></svg>
+                <span>Salvar chave</span>
+            </button>
             <div class="mk-msg" id="mk-msg" role="status"></div>
         </div>
     </main>
@@ -804,7 +855,7 @@ Access-Control-Allow-Headers: Content-Type</pre>
     <script src="js/main.js?v=20261031j"></script>
     <script src="js/noise.js?v=20261215a"></script>
 
-    <script src="js/ficha.js?v=20261215a"></script>
+    <script src="js/ficha.js?v=20261215b"></script>
 
     <script src="js/wizard.js?v=20261204a"></script>
 
