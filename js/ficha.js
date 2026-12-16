@@ -569,10 +569,41 @@ setO(saved === 'landscape' ? 'landscape' : 'portrait');
         if (mkMsg) { mkMsg.textContent = t; mkMsg.className = 'mk-msg' + (kind ? ' ' + kind : ''); }
     };
     // tela do celular: copia o campo simples para o campo da ficha e usa o mesmo fluxo de salvar
+    // olho: aberto = View (desenha), fechando = View em loop e depois EyeOff (desenha)
     window.mkToggle = function () {
         const el = document.getElementById('mk-url');
-        el.type = el.type === 'password' ? 'text' : 'password';
+        const btn = document.getElementById('mk-eye');
+        const abrir = el.type === 'password';
+        el.type = abrir ? 'text' : 'password';
+        clearTimeout(window.mkEyeTimer);
+        btn.classList.remove('draw', 'loop');
+        void btn.offsetWidth;
+        if (abrir) { btn.classList.add('is-open', 'draw'); return; }
+        btn.classList.add('is-open', 'loop');
+        window.mkEyeTimer = setTimeout(() => { btn.classList.remove('is-open', 'loop'); void btn.offsetWidth; btn.classList.add('draw'); }, 900);
     };
+    // chave: desenha ao tocar e uma vez ao abrir a tela
+    (function () {
+        const b = document.getElementById('mk-save');
+        if (!b) return;
+        const play = () => { b.classList.remove('draw'); void b.offsetWidth; b.classList.add('draw'); };
+        b.addEventListener('pointerdown', play);
+        setTimeout(play, 300);
+    })();
+    // o coelho pisca como no pré-loader
+    (function () {
+        const top = document.getElementById('mk-eye-top'), bot = document.getElementById('mk-eye-bot');
+        if (!top || !bot || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const OPEN = '      ', SHUT = '######';
+        const eye = (t, b) => { top.textContent = t; bot.textContent = b; };
+        const blink = () => {
+            eye(SHUT, OPEN);
+            setTimeout(() => eye(SHUT, SHUT), 50);
+            setTimeout(() => eye(SHUT, OPEN), 140);
+            setTimeout(() => eye(OPEN, OPEN), 190);
+        };
+        setInterval(() => { if (!document.hidden) { blink(); if (Math.random() < .3) setTimeout(blink, 300); } }, 3500);
+    })();
     window.mkSave = async function () {
         const btn = document.getElementById('mk-save');
         urlEl.value = document.getElementById('mk-url').value;
