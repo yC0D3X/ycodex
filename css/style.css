@@ -1340,25 +1340,20 @@ html.mk .mk-screen { display: flex; min-height: 100vh; min-height: 100dvh; align
 /* coelho branco do pré-loader, pulsando; o olho pisca (ficha.js) */
 .mk-bunny {
     margin: 0 0 4px; font-family: ui-monospace, Menlo, Consolas, 'Courier New', monospace; line-height: 1; white-space: pre;
-    font-size: min(calc((100vw - 48px) / 52), 12px); color: #fff; user-select: none; -webkit-user-select: none;
-    transform-origin: 50% 60%; animation: mkBunny 2.2s ease-in-out infinite;
+    font-size: min(calc((100vw - 48px) / 52), 12px); user-select: none; -webkit-user-select: none;
+    /* mesmas cores do pré-loader: rosa no canto inferior esquerdo -> branco no superior direito */
+    background: linear-gradient(to top right, rgb(255,110,180), #ffffff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-@keyframes mkBunny {
-    0%, 100% { opacity: .8; transform: scale(1);    filter: drop-shadow(0 0 2px rgba(255,255,255,.25)); }
-    50%      { opacity: 1;  transform: scale(1.035); filter: drop-shadow(0 0 10px rgba(255,255,255,.75)); }
-}
-:root[data-theme="light"] .mk-bunny { color: #111; }
-@media (prefers-reduced-motion: reduce) { .mk-bunny { animation: none; } }
+:root[data-theme="light"] .mk-bunny { background: linear-gradient(to top right, rgb(255,110,180), #111111); -webkit-background-clip: text; background-clip: text; }
 /* ícones (animate-ui / Hugeicons): traço que se desenha */
 .mk-eye, .mk-save { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .mk-eye .ic-view, .mk-eye.is-open .ic-off { display: none; }
 .mk-eye.is-open .ic-view { display: inline; }
 .mk-eye.draw path, .mk-save.draw .mk-key path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mkDraw .6s ease forwards; }
 .mk-eye.draw path:nth-child(2), .mk-save.draw .mk-key path:nth-child(2) { animation-delay: .25s; }
-.mk-eye.loop path { stroke-dasharray: 1; animation: mkLoop .45s ease-in-out 2; }
 @keyframes mkDraw { to { stroke-dashoffset: 0; } }
-@keyframes mkLoop { 0%, 100% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: 1; } }
-@media (prefers-reduced-motion: reduce) { .mk-eye.draw path, .mk-eye.loop path, .mk-save.draw .mk-key path { animation: none; stroke-dasharray: none; } }
+@media (prefers-reduced-motion: reduce) { .mk-eye.draw path, .mk-save.draw .mk-key path { animation: none; stroke-dasharray: none; } }
 .mk-text { margin: 0; text-align: center; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .mk-row { display: flex; gap: 8px; }
 .mk-input { flex: 1; min-width: 0; box-sizing: border-box; padding: 14px; font: 16px/1.3 ui-monospace, Menlo, Consolas, monospace; background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; }
