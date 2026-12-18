@@ -1289,6 +1289,24 @@ button.standard-btn.stop:hover { background: #151515; border-color: #fff; }
 .fx-pass-msg { font-size: 0.8rem; color: var(--danger); }
 .fx-pass-msg:empty { display: none; }
 .fx-pass-btns { display: flex; justify-content: flex-end; gap: 8px; }
+/* QR do serial na tela, ao lado dos campos de Identificação (etiqueta.js) */
+.fx-ident { display: flex; align-items: stretch; }
+.fx-ident-campos { flex: 1; min-width: 0; }
+.fx-ident-qr { flex: none; display: flex; align-items: center; justify-content: center; padding: 12px; border-left: 1px solid var(--border); }
+.fx-ident-qr[hidden] { display: none; }
+.fx-ident-qr svg { display: block; width: 160px; height: 160px; background: #fff; border-radius: 6px; }
+@media (max-width: 560px) {
+    .fx-ident { flex-direction: column; }
+    .fx-ident-qr { border-left: 0; border-top: 1px solid var(--border); }
+}
+/* escolha ao imprimir: ficha completa ou etiqueta QR (etiqueta.js) */
+.fx-escolha[open] { display: flex; flex-direction: column; gap: 10px; }
+.fx-esc-t { margin: 0 0 4px; font-size: 0.95rem; font-weight: 600; }
+.fx-esc-op { display: flex; flex-direction: column; gap: 4px; padding: 14px; text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: 8px; font: inherit; cursor: pointer; }
+.fx-esc-op:hover:not(:disabled), .fx-esc-op:focus-visible { border-color: var(--text); }
+.fx-esc-op span { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.fx-esc-op:disabled { opacity: 0.5; cursor: not-allowed; }
+.fx-escolha .fx-btn { min-height: 34px; }
 .fx-gate { display: none; }
 .fx-gate[hidden] { display: none; }
 .fx-gate-title { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--text); }
